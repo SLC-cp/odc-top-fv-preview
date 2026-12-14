@@ -1,0 +1,617 @@
+@charset "utf-8";
+
+
+
+/* =========================
+   ファーストビュー
+========================= */
+.fv {
+  position: relative;
+  overflow: hidden;
+  font-family: "Shippori Mincho";
+}
+
+/* FV全体の比率を固定 */
+.fv__inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1600 / 960;
+  max-height: 960px;
+  margin: 0 auto;
+}
+
+/* 背景画像 */
+.fv__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.fv__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.fv__bg--sp {
+  display: none;
+}
+
+/* 前面要素 */
+.fv__copy,
+.fv__item {
+  position: absolute;
+  z-index: 2;
+}
+
+/* PC配置はpxではなく割合ベースにする */
+.fv__copy {
+  top: 35.25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  padding: 0 1.25%;
+}
+
+.fv__item--pc {
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  width: 83.125%;
+}
+
+.fv__item--pc img,
+.fv__item--sp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fv__item--sp {
+  display: none;
+}
+
+/* コピー */
+.fv__lead {
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fv__lead-gold {
+  color: #A8964C;
+  text-align: center;
+  text-shadow: 2px 2px 1px rgba(255, 255, 255, 0.80);
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.fv__lead-gold--small {
+  font-size: clamp(20px, 2.5vw, 40px);
+}
+
+.fv__lead-white {
+  color: #FFF;
+  text-shadow: 2px 2px 3px #312D2C;
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.fv__lead-white--small {
+  font-size: clamp(20px, 2.5vw, 40px);
+}
+
+.fv__maincopy {
+  position: relative;
+  display: inline-block;
+  margin: 2.125% 0 0;
+  padding: 0 0 10px;
+  color: #FFF;
+  text-align: center;
+  text-shadow: 2px 2px 3px #312D2C;
+  font-size: clamp(40px, 4vw, 64px);
+  font-weight: 600;
+  line-height: 1.1;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.fv__maincopy::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 102%;
+  height: 18px;
+  background: linear-gradient(90deg,
+      rgba(146, 112, 58, 0.72) 0%,
+      rgba(255, 242, 219, 0.72) 100%);
+  z-index: -1;
+}
+
+.fv__sub {
+  display: flex;
+  width: fit-content;
+  margin: 2% auto 0;
+  padding: 10px 18px;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.70);
+  color: #312D2C;
+  text-align: center;
+  font-size: clamp(14px, 1.25vw, 20px);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* =========================
+   SP
+========================= */
+@media screen and (max-width: 767px) {
+  .fv__inner {
+    aspect-ratio: 375 / 551;
+  }
+
+  .fv__bg--pc {
+    display: none;
+  }
+
+  .fv__bg--sp {
+    display: block;
+  }
+
+  .fv__copy {
+    top: 29.5%;
+  }
+
+  .fv__lead-gold {
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.80);
+    font-size: 28px;
+  }
+
+  .fv__lead-gold--small {
+    font-size: 20px;
+  }
+
+  .fv__lead-white {
+    font-size: 28px;
+  }
+
+  .fv__lead-white--small {
+    font-size: 20px;
+  }
+
+  .fv__maincopy {
+    margin-top: 5px;
+    font-size: 40px;
+    padding-bottom: 8px;
+  }
+
+  .fv__maincopy::after {
+    height: 12px;
+    bottom: 5px;
+  }
+
+  .fv__sub {
+    display: none;
+  }
+
+  .fv__item--pc {
+    display: none;
+  }
+
+  .fv__item--sp {
+    display: block;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100%;
+  }
+}
+
+/* ========================================
+   超ワイド対策
+======================================== */
+@media screen and (min-width: 1921px) {
+  .fv {
+    background: #312D2C;
+  }
+
+  .fv__inner {
+    width: 1920px;
+    margin: 0 auto;
+  }
+
+  .fv__media {
+    left: 50%;
+    right: auto;
+    width: 1920px;
+    transform: translateX(-50%);
+  }
+
+  .fv__item--pc {
+    width: 83.125%;
+  }
+}
+
+/* =========================
+   アクセスブロック
+========================= */
+#access-block {
+  position: relative;
+  overflow: hidden;
+  padding: 35px 20px 48px;
+  background: url("../images/top-access-back.webp") no-repeat center center / cover;
+}
+
+#access-block * {
+  box-sizing: border-box;
+  font-family: "Shippori Mincho";
+}
+
+.access-block__panel {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.access-block__panel-inner {
+  text-align: center;
+  background: transparent;
+}
+
+.access-block__title {
+  line-height: 1;
+  text-align: center;
+}
+
+.access-block__title-accent {
+  color: rgba(194, 146, 67, 0.70);
+  text-align: center;
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 12.8px;
+}
+
+.access-block__title-main {
+  color: #312D2C;
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 12.8px;
+}
+
+.access-block__list {
+  width: 720px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* 行の基本レイアウト */
+.access-block__item {
+  display: grid;
+  grid-template-columns: 50px auto auto;
+  align-items: center;
+  justify-content: start;
+  width: max-content;
+  margin-bottom: 24px;
+}
+
+/* カンプ寄せ：1行目→2行目→3行目で少しずつ左へ */
+.access-block__item:nth-child(1) {
+  transform: translateX(157px);
+}
+
+.access-block__item:nth-child(2) {
+  transform: translateX(114px);
+}
+
+.access-block__item:nth-child(3) {
+  transform: translateX(63px);
+}
+
+.access-block__item:last-child {
+  margin-bottom: 0;
+}
+
+.access-block__icon {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.access-block__text {
+  color: #575757;
+  font-family: "Shippori Mincho";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.access-block__highlight {
+  display: inline-block;
+  margin-left: 35px;
+  font-family: "Shippori Mincho";
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #BF9A54 0%, #DDBD74 24.52%, #C0A266 50%, #DDBD74 72.12%, #BF9A54 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.access-block__btn {
+  margin: 42px auto 0;
+}
+
+
+/* =================================
+   SP
+================================= */
+@media screen and (max-width: 767px) {
+  #access-block {
+    padding: 0 0 20px 0;
+  }
+
+  .access-block__panel {
+    width: 100%;
+  }
+
+
+  .access-block__title {
+    margin-bottom: 18px;
+  }
+
+  .access-block__title-accent,
+  .access-block__title-main {
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 6.4px;
+  }
+
+  .access-block__list {
+    width: 286px;
+    max-width: 100%;
+  }
+
+  .access-block__item {
+    grid-template-columns: 18px auto auto;
+    column-gap: 8px;
+    width: max-content;
+    margin-bottom: 10px;
+  }
+
+  .access-block__item:nth-child(1) {
+    transform: translateX(24px);
+  }
+
+  .access-block__item:nth-child(2) {
+    transform: translateX(14px);
+  }
+
+  .access-block__item:nth-child(3) {
+    transform: translateX(0);
+  }
+
+  .access-block__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .access-block__text {
+    color: #575757;
+    font-family: "Shippori Mincho";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  .access-block__highlight {
+    margin-left: 6px;
+    font-family: "Shippori Mincho";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+}
+
+
+/* =========================
+   権威性アピールブロック（上部）
+========================= */
+#authority-block {
+  position: relative;
+  overflow: hidden;
+  background: url("../images/top-authority-back-pc.webp") no-repeat center center / cover;
+  aspect-ratio: 1440 / 1046;
+}
+
+#authority-block * {
+  box-sizing: border-box;
+  font-family: "Shippori Mincho", serif;
+}
+
+.authority-block__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 縦書きコピー全体 */
+.authority-block__copy {
+  position: absolute;
+  top: 54px;
+  right: 190px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* 帯の共通 */
+.authority-block__label {
+  margin: 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* 世界で最も歴史ある */
+.authority-block__label--history {
+  margin-top: 0;
+  padding: 18px 12px;
+  background: rgba(213, 179, 124, 0.75);
+  color: #FFF;
+  text-align: center;
+  text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.60);
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 50px;
+}
+
+/* インプラント学会が認めた */
+.authority-block__label--academy {
+  margin-top: 66px;
+  padding: 18px 12px;
+	background: rgba(226, 226, 226, 0.71);
+  color: #FFF;
+  text-align: center;
+  text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.60);
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 50px;
+}
+
+/* 高レベルなインプラント治療 */
+.authority-block__label--main {
+  margin-top: 132px;
+  padding: 18px 12px;
+  background: rgba(226, 226, 226, 0.71);
+  text-align: center;
+  text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.60);
+  line-height: 60px;
+}
+
+.authority-block__gold {
+  color: #D5B37C;
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+.authority-block__small {
+  color: #FFF;
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+.authority-block__white {
+  color: #FFF;
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+/* =========================
+   SP
+========================= */
+@media screen and (max-width: 767px) {
+  #authority-block {
+    background: url("../images/top-authority-back-sp.webp") no-repeat center center / cover;
+    aspect-ratio: 375 / 597;
+  }
+
+  .authority-block__en {
+    top: 20px;
+    left: 18px;
+    font-size: 82px;
+  }
+
+  .authority-block__copy {
+    top: 52px;
+    right: 18px;
+    gap: 10px;
+  }
+
+  .authority-block__label--history {
+    margin-top: 0;
+    padding: 10px 7px;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px;
+  }
+
+  .authority-block__label--academy {
+    margin-top: 28px;
+    padding: 10px 7px;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px;
+  }
+
+  .authority-block__label--main {
+    margin-top: 58px;
+    padding: 10px 7px;
+    line-height: 30px;
+  }
+
+  .authority-block__gold {
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px;
+  }
+
+  .authority-block__small {
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px;
+  }
+
+  .authority-block__white {
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px;
+  }
+}
+
+/* =========================
+   権威性アピールブロック：3カラムカード
+========================= */

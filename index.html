@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>トップFV 修正案</title>
+<meta name="claude:search" content="歯科医院サイトのトップページ最上部（ファーストビュー）にインプラントの永久保証の表示を加えた修正案の比較ページ。現状、永久保証のみ、永久保証と料金の3パターンを、PC幅とスマホ幅で切り替えて見比べられる。下に確認事項と医療広告の観点のチェック結果を載せたデザインレビュー資料。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#1c1a19);--panel:light-dark(#fff,#262322);--ink:light-dark(#312d2c,#f2eee8);--sub:light-dark(#6b6460,#b9b1a8);--line:light-dark(#d6d0c4,#3a3633);--gold:#a8964c;--warn:light-dark(#9a5b12,#e7b36a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+h1{font-size:18px;margin:0;font-weight:700}
+.note{font-size:13px;color:var(--sub);margin:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;margin-left:auto}
+.tabs{display:flex;gap:4px}
+.tabs button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{display:flex;gap:24px;padding:20px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figcaption{font-size:13px;color:var(--sub)}
+.box{overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+[hidden]{display:none!important}
+section.doc{max-width:1000px;margin:8px auto 60px;padding:0 20px}
+h2{font-size:20px;margin:36px 0 10px;line-height:1.4}
+h3{font-size:16px;margin:22px 0 6px}
+p,li{max-width:72ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ask li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:light-dark(#f3efe6,#2e2a28);font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:light-dark(#e3efe3,#22382a);color:light-dark(#2f6b3a,#9fd3a9)}
+.hm{background:light-dark(#fbecd6,#3d2d16);color:var(--warn)}
+.fix{background:light-dark(#f8dfdc,#43221f);color:light-dark(#a1352a,#f0a59b)}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:3px solid var(--gold);color:var(--sub);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:700;color:var(--sub)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>トップFV 修正案｜ストローマン永久保証の追加</h1>
+    <p class="note">テーマファイルから再現した確認用の下書きです。リンクは無効にしています。</p>
+  </div>
+  <div class="ctrl">
+    <div class="tabs" role="group" aria-label="パターン">
+      <button data-p="current">現状</button>
+      <button data-p="plan-warranty">永久保証のみ</button>
+      <button data-p="plan-price">永久保証＋料金</button>
+    </div>
+    <div class="tabs" role="group" aria-label="表示幅">
+      <button data-v="both">並べて表示</button>
+      <button data-v="pc">PC</button>
+      <button data-v="sp">スマホ</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <figure id="f-pc"><figcaption id="c-pc">PC</figcaption><div class="box" id="w-pc"><iframe id="i-pc" title="PC表示"></iframe></div></figure>
+  <figure id="f-sp"><figcaption>スマホ（375px幅）</figcaption><div class="box" id="w-sp"><iframe id="i-sp" title="スマホ表示"></iframe></div></figure>
+</main>
+
+<section class="doc">
+  <h2>2つの案の違い</h2>
+  <p>どちらの案も、FV右下の「レントゲン含む 無料診断実施中」の丸（歯のイラストを含む）をなくし、その場所に永久保証の枠を置いています。表記はご指定どおり「ストローマンインプラント／永久保証／（インプラント体のみ）」で、小さな注記「※ストローマン社推奨のメンテナンスを受ける必要があります」を添えています。メンテナンスの間隔は入れていません。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>永久保証のみ</h3>
+      <p>PCでは、保証の枠だけを右下に置き、右端をバッジ画像の右端にそろえています。</p>
+      <p>スマホでは、説明文の右にあった丸の位置に、保証を小さなカードにまとめて入れています。FV直下の帯はありません。</p>
+    </div>
+    <div class="card">
+      <h3>永久保証＋料金</h3>
+      <p>PCでは、保証の枠の右に料金欄（インプラント1本あたり 385,000円〜／税込・上部構造込み／料金・リスク・保証条件へのリンク）を足し、まとめて右下に置いています。</p>
+      <p>スマホは幅が足りず、保証と料金を1枠にまとめられません。そのため、料金を丸の位置に、保証をFV直下の帯に分けて置いています。</p>
+      <p>385,000円は、料金表にあるストローマン（院長以外が担当）＋ジルコニア冠ベーシックの合計で、ストローマンを使う場合の最低額です。</p>
+    </div>
+  </div>
+  <p class="note">下書きでは既存のバッジ画像をCSSで切り取って丸を隠しています。本番では、丸を消したバッジ画像（PC用・スマホ用）を書き出し直して差し替えるのがきれいです。スマホでは、スクロールに合わせて追従するMENUボタンが、カードの右上に重なることがあります（元の丸と同じ位置のため）。</p>
+
+  <h2>先方に決めてもらうこと</h2>
+  <div class="card">
+    <ol class="ask">
+      <li><b>無料診断の訴求をFVから外してよいか。</b>どちらの案も丸をなくすため、FVから「無料診断」の訴求が消えます（ヘッダーの「無料相談」ボタンは残ります）。</li>
+      <li><b>料金を入れるかどうか（永久保証のみ／永久保証＋料金）。</b>入れる場合、FVの「385,000円〜」と、トップ下部の料金ブロックの「インプラント1本 合計440,000円（税込）〜」（院長担当の金額）がそろっていません。どちらに合わせるかを決める必要があります。</li>
+      <li><b>保証条件の書き方。</b>FVの注記は「ストローマン社推奨のメンテナンス」です。一方、料金表ページの保証条件は「定期メンテナンス（3〜4か月に1回、最低年2回）の受診」となっています。FVで間隔を書かない方針は変えず、料金表側の書き方とこのまま食い違わないかを確認してください。</li>
+      <li><b>ストローマン社のロゴの使用。</b>料金表ページですでに使っているロゴを流用しています。FVのような目立つ場所で使ってよいかを確認してください。使えない場合は文字だけでも成り立つ作りにしています。</li>
+    </ol>
+  </div>
+
+  <h2>医療広告ガイドラインの観点のチェック</h2>
+  <blockquote>本結果は医療広告ガイドライン（医療法第6条の5、平成30年医政発0508第1号ほか）に基づく公開前レビュー補助です。最終的な掲載可否の判断は人間が行ってください。</blockquote>
+  <p><b>総合判定：要修正 0件／要人間判断 4件</b></p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>#</th><th>該当箇所</th><th>判定</th><th>理由</th><th>対応案</th></tr></thead>
+    <tbody>
+      <tr><td data-l="#">1</td><td data-l="該当箇所">「永久保証」</td><td data-l="判定"><span class="tag hm">要人間判断</span></td><td data-l="理由">保証の中身は「破損・欠損時に同等製品と交換する」という製品保証です。しかし「永久」の語だけが大きく出ると、「永久に使える」という効果の保証（ガイドラインで不可とされる表現）と読まれるおそれがあります。「（インプラント体のみ）」と注記で範囲は絞れていますが、交換保証であることまではFVからは分かりません。</td><td data-l="対応案">そのままでも出せる可能性はあります。より安全にするなら、注記の前に「破損時の交換保証」などの一語を足すか、詳細ページ（料金表の保証条件）へ導線を置いてください。</td></tr>
+      <tr><td data-l="#">2</td><td data-l="該当箇所">「※ストローマン社推奨のメンテナンスを受ける必要があります」</td><td data-l="判定"><span class="tag hm">要人間判断</span></td><td data-l="理由">料金表ページに書かれた保証条件（3〜4か月に1回、最低年2回の受診）と書き方が違います。条件を省いた表示が、実際より有利に見えないかの確認が必要です。</td><td data-l="対応案">FVで間隔を書かない方針はそのままにし、料金表ページの保証条件を見られる導線を近くに置いてください（永久保証＋料金の案には入れてあります。永久保証のみの案でも、導線を足すことをおすすめします）。</td></tr>
+      <tr><td data-l="#">3</td><td data-l="該当箇所">永久保証＋料金の案「385,000円〜（税込・上部構造込み）」</td><td data-l="判定"><span class="tag hm">要人間判断</span></td><td data-l="理由">自由診療の費用をFVで大きく見せると、費用を強調した広告と見られる余地があります。値引きや期間限定の表現ではなく通常の料金なので、問題になりにくい部類ではあります。</td><td data-l="対応案">「今だけ」「お得」などの言葉を添えず、今の淡々とした表示を保ってください。上部構造込みであること、追加費用が出る場合があることは、導線の先（料金表）で確実に読めるようにしてください。</td></tr>
+      <tr><td data-l="#">4</td><td data-l="該当箇所">永久保証＋料金の案 料金と並ぶリスク・副作用の表示</td><td data-l="判定"><span class="tag hm">要人間判断</span></td><td data-l="理由">限定解除の要件では、自由診療の費用とあわせて主なリスク・副作用も示す必要があります。トップページでは、リスクの記載が症例カードの中に散らばっているだけです。</td><td data-l="対応案">料金欄の「料金・リスク・保証条件」のリンクから、料金表ページの「治療のリスク・副作用と保証の条件」へ直接飛べるようにしてください。誘導だけで足りるかどうかの最終判断は人間が行ってください。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>限定解除チェック（トップページ・永久保証＋料金の案を想定）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>要件</th><th>判定</th><th>備考</th></tr></thead>
+    <tbody>
+      <tr><td>問い合わせ先の明記</td><td><span class="tag ok">✅</span></td><td>ヘッダーに電話番号と無料相談ボタンがあります。</td></tr>
+      <tr><td>治療内容・費用（総額の目安）の併記</td><td><span class="tag ok">✅</span></td><td>上部構造込みの総額で、税込と明記しています。トップ下部の440,000円〜とのずれは別途そろえる必要があります。</td></tr>
+      <tr><td>主なリスク・副作用の併記</td><td><span class="tag hm">要人間判断</span></td><td>トップでは症例カード内に散らばっているだけです。料金表ページの該当箇所へのリンクで補う案にしています。</td></tr>
+      <tr><td>未承認品を使う場合の追加4項目</td><td><span class="tag ok">対象外</span></td><td>この表示が扱うのはストローマン社製のインプラント体だけです。国内で承認済みの製品かどうかは、念のため医院にも確認してください。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<script>
+{
+  const W={pc:1440,sp:375},H={pc:1100,sp:1100};
+  let view='both',pat='plan-warranty';
+  try{view=localStorage.getItem('fvd-view')||'both';pat=localStorage.getItem('fvd-pat')||'plan-warranty'}catch(e){}
+  const fit=()=>{
+    const main=document.querySelector('main');
+    // 左右の余白40px＋枠線・誤差ぶんの余裕20px
+    const avail=main.clientWidth-60;
+    // 並べて表示でも幅が足りないときは縦積みになるので、PCは全幅で縮小
+    const spW=view==='both'&&avail-W.sp-24>=560?W.sp+24:0;
+    const pcScale=Math.max(.2,Math.min(1,(avail-spW)/W.pc));
+    const spScale=Math.min(1,avail/W.sp);
+    const set=(k,s)=>{
+      const i=document.getElementById('i-'+k),w=document.getElementById('w-'+k);
+      i.style.width=W[k]+'px';i.style.height=H[k]+'px';i.style.transform='scale('+s+')';
+      w.style.width=W[k]*s+'px';w.style.height=H[k]*s+'px';
+    };
+    set('pc',pcScale);set('sp',spScale);
+    document.getElementById('c-pc').textContent='PC（1440px幅・'+Math.round(pcScale*100)+'%縮小表示）';
+  };
+  const apply=()=>{
+    // 以前の版で保存された案（削除済み）を開こうとした場合は保証のみに戻す
+    if(!['current','plan-warranty','plan-price'].includes(pat))pat='plan-warranty';
+    for(const k of ['pc','sp']){
+      const i=document.getElementById('i-'+k),src=pat+'.html';
+      if(i.getAttribute('src')!==src)i.setAttribute('src',src);
+    }
+    document.getElementById('f-pc').hidden=view==='sp';
+    document.getElementById('f-sp').hidden=view==='pc';
+    document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+    document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pat));
+    fit();
+  };
+  const save=()=>{try{localStorage.setItem('fvd-view',view);localStorage.setItem('fvd-pat',pat)}catch(e){}};
+  document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;save();apply()}));
+  document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{pat=b.dataset.p;save();apply()}));
+  const ro=new ResizeObserver(fit);ro.observe(document.querySelector('main'));
+  apply();
+}
+</script>
+</body>
+</html>

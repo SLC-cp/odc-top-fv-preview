@@ -1,0 +1,475 @@
+@charset "utf-8";
+
+/* =========================================================
+   FV｜ストローマン永久保証ブロック（修正案）
+   本番では style.css の「ファーストビュー」末尾に追記する想定
+   PC：FV下部のバッジ画像（六角形3つと無料診断の丸）の間の空きに重ねる
+   SP：FV画像の直下に帯として置く
+========================================================= */
+.fv-warranty {
+  position: absolute;
+  z-index: 3;
+  /* バッジ画像の空き（横43%〜74%付近）の中央に配置 */
+  left: 58.6%;
+  bottom: 8.2%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #A8964C;
+  box-shadow: 0 4px 14px rgba(49, 45, 44, 0.28);
+  color: #312D2C;
+  font-family: "Shippori Mincho", serif;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 内側の細い金線（既存バッジの線画に合わせた装飾） */
+.fv-warranty::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(168, 150, 76, 0.45);
+  pointer-events: none;
+}
+
+.fv-warranty__main,
+.fv-warranty__price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 1.1vw, 18px) clamp(12px, 1.3vw, 22px);
+}
+
+.fv-warranty__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: clamp(13px, 1.15vw, 18px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fv-warranty__logo {
+  display: block;
+  width: clamp(64px, 5.6vw, 90px);
+  height: auto;
+}
+
+.fv-warranty__title {
+  margin: 2px 0 0;
+  font-size: clamp(30px, 3.1vw, 50px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #BF9A54 0%, #DDBD74 24.52%, #A8873F 50%, #DDBD74 72.12%, #BF9A54 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fv-warranty__scope {
+  margin: 0;
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fv-warranty__note {
+  margin: 6px 0 0;
+  font-size: clamp(10px, 0.78vw, 12px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #575757;
+  /* 長い1行が枠の幅を押し広げないよう2行に折り返す */
+  white-space: normal;
+  max-width: 15em;
+}
+
+/* ---------- 料金あり（案B）：右に料金欄を足す ---------- */
+.fv-warranty__price {
+  position: relative;
+  border-left: 1px solid rgba(168, 150, 76, 0.6);
+}
+
+.fv-warranty__price-head {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fv-warranty__price-value {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 2.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #312D2C;
+}
+
+.fv-warranty__price-unit {
+  font-size: 0.5em;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.fv-warranty__price-note {
+  margin: 6px 0 0;
+  font-size: clamp(10px, 0.78vw, 12px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #575757;
+}
+
+.fv-warranty__price-note a {
+  color: #97743C;
+  text-decoration: underline;
+}
+
+/* 料金ありの時は横幅が増えるので、左右のバッジに重ならないよう全体を少し詰める */
+@media screen and (min-width: 768px) {
+  .fv-warranty--price .fv-warranty__main,
+  .fv-warranty--price .fv-warranty__price {
+    padding-left: clamp(10px, 1vw, 16px);
+    padding-right: clamp(10px, 1vw, 16px);
+  }
+
+  .fv-warranty--price .fv-warranty__brand {
+    gap: 6px;
+    font-size: clamp(12px, 1vw, 16px);
+  }
+
+  .fv-warranty--price .fv-warranty__logo {
+    width: clamp(56px, 4.8vw, 78px);
+  }
+
+  .fv-warranty--price .fv-warranty__title {
+    font-size: clamp(28px, 2.8vw, 44px);
+  }
+}
+
+/* ---------- タブレット（768〜1024px）：空きが狭いので少し下げて縮める ---------- */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .fv-warranty {
+    bottom: 5%;
+  }
+
+  .fv-warranty__main,
+  .fv-warranty__price {
+    padding: 8px 12px;
+  }
+
+  .fv-warranty__title {
+    font-size: 26px;
+  }
+
+  .fv-warranty__price-value {
+    font-size: 22px;
+  }
+
+  .fv-warranty__brand,
+  .fv-warranty__scope,
+  .fv-warranty__price-head {
+    font-size: 12px;
+  }
+
+  /* 料金ありはさらに詰める */
+  .fv-warranty--price .fv-warranty__main,
+  .fv-warranty--price .fv-warranty__price {
+    padding: 6px 8px;
+  }
+
+  .fv-warranty--price .fv-warranty__brand,
+  .fv-warranty--price .fv-warranty__scope,
+  .fv-warranty--price .fv-warranty__price-head {
+    font-size: 11px;
+  }
+
+  .fv-warranty--price .fv-warranty__logo {
+    width: 46px;
+  }
+
+  .fv-warranty--price .fv-warranty__title {
+    font-size: 22px;
+  }
+
+  .fv-warranty--price .fv-warranty__price-value {
+    font-size: 19px;
+  }
+
+  .fv-warranty--price .fv-warranty__note,
+  .fv-warranty--price .fv-warranty__price-note {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+}
+
+/* ---------- 超ワイド（1921px〜）：FVが1920px固定になるので位置をpxで合わせる ---------- */
+@media screen and (min-width: 1921px) {
+  .fv-warranty {
+    left: calc(50% + 165px);
+  }
+}
+
+/* ---------- SP：FV直下の帯 ---------- */
+@media screen and (max-width: 767px) {
+  .fv-warranty {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    flex-direction: column;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #A8964C;
+    background: #312D2C;
+    color: #FFF;
+    box-shadow: none;
+    white-space: normal;
+  }
+
+  .fv-warranty::before {
+    inset: 6px;
+    border-color: rgba(213, 179, 124, 0.45);
+  }
+
+  .fv-warranty__main,
+  .fv-warranty__price {
+    padding: 16px 16px 14px;
+  }
+
+  .fv-warranty__brand {
+    font-size: 15px;
+  }
+
+  /* 白抜きの帯なのでロゴは白地のチップに載せる */
+  .fv-warranty__logo {
+    width: 76px;
+    padding: 3px 6px;
+    background: #FFF;
+    box-sizing: content-box;
+  }
+
+  .fv-warranty__title {
+    font-size: 38px;
+  }
+
+  .fv-warranty__scope {
+    font-size: 15px;
+  }
+
+  .fv-warranty__note,
+  .fv-warranty__price-note {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+    /* SPは帯の幅が十分あるので1行で収める */
+    max-width: none;
+  }
+
+  .fv-warranty__price {
+    border-left: 0;
+    border-top: 1px solid rgba(213, 179, 124, 0.5);
+    margin: 0 16px;
+    padding: 12px 0 16px;
+  }
+
+  .fv-warranty__price-head {
+    font-size: 13px;
+  }
+
+  .fv-warranty__price-value {
+    color: #FFF;
+    font-size: 30px;
+  }
+
+  .fv-warranty__price-note a {
+    color: #E0C495;
+  }
+}
+
+/* =========================================================
+   案C：無料診断の丸を消して、その位置に保証＋料金の枠（PC）／料金欄（SP）を置く
+   ※下書きでは既存のバッジ画像をCSSで切り取っている。
+     本番では丸を消したバッジ画像（PC・SP）を書き出し直して差し替えるのが望ましい
+========================================================= */
+.fv__item--no-cta {
+  position: absolute;
+}
+
+/* PC：画像右端の丸と歯のイラスト（横79%〜）を切り取る */
+.fv__item--pc.fv__item--no-cta img {
+  clip-path: inset(0 21% 0 0);
+}
+
+.fv-price {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #A8964C;
+  box-shadow: 0 4px 14px rgba(49, 45, 44, 0.28);
+  color: #312D2C;
+  font-family: "Shippori Mincho", serif;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fv-price::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(168, 150, 76, 0.45);
+  pointer-events: none;
+}
+
+.fv-price p {
+  margin: 0;
+}
+
+.fv-price__head {
+  font-size: clamp(11px, 1vw, 16px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fv-price__value {
+  margin-top: 2px;
+  font-size: clamp(20px, 2.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.fv-price__unit {
+  font-size: 0.5em;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.fv-price__note {
+  margin-top: 4px;
+  font-size: clamp(10px, 0.8vw, 13px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #575757;
+}
+
+.fv-price__link {
+  margin-top: 4px;
+  font-size: clamp(10px, 0.8vw, 13px);
+  line-height: 1.4;
+  color: #97743C;
+  text-decoration: underline;
+}
+
+/* PC：保証＋料金の枠を、無料診断の丸があった右下に寄せる
+   右端はバッジ画像の右端（FV幅の約91.5%）付近にそろえる */
+@media screen and (min-width: 768px) {
+  .fv-warranty--right {
+    left: auto;
+    right: 9%;
+    transform: none;
+  }
+}
+
+/* 超ワイド（1921px〜）：FVが1920px固定で中央寄せになるのでpxで合わせる */
+@media screen and (min-width: 1921px) {
+  .fv-warranty--right {
+    left: auto;
+    right: calc(50% - 960px + 173px);
+  }
+}
+
+/* SP：帯は保証だけにし、料金は丸があった位置（.fv-price--sp）に出す */
+@media screen and (max-width: 767px) {
+  .fv-warranty--right .fv-warranty__price {
+    display: none;
+  }
+}
+
+/* SP：画像右上の丸と歯のイラスト（横59%〜、縦0〜50%）を切り取る */
+@media screen and (max-width: 767px) {
+  .fv__item--sp.fv__item--no-cta img {
+    clip-path: polygon(0 0, 59% 0, 59% 50%, 100% 50%, 100% 100%, 0 100%);
+  }
+
+  .fv-price--sp {
+    left: 61%;
+    right: 3%;
+    top: 4%;
+    height: 42%;
+    padding: 6px 4px;
+  }
+
+  .fv-price--sp::before {
+    inset: 3px;
+  }
+
+  .fv-price__head {
+    font-size: 11px;
+  }
+
+  .fv-price__value {
+    font-size: 22px;
+  }
+
+  .fv-price__note,
+  .fv-price__link {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+}
+
+/* =========================================================
+   保証のみ版：SPは丸の位置に保証を入れるので、FV直下の帯は出さない
+========================================================= */
+@media screen and (max-width: 767px) {
+  .fv-warranty--pc-only {
+    display: none;
+  }
+
+  /* 丸の位置に入れる保証カード */
+  .fv-price--warranty {
+    height: auto;
+    min-height: 42%;
+    top: 2%;
+    padding: 8px 6px;
+    white-space: normal;
+  }
+
+  /* 既存の「.fv__item--sp img { width:100% }」より優先させる */
+  .fv__item--sp .fv-price__logo {
+    display: block;
+    width: 62px;
+    height: auto;
+    margin: 0 auto 2px;
+  }
+
+  .fv-price__title {
+    margin: 1px 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    background: linear-gradient(180deg, #BF9A54 0%, #DDBD74 24.52%, #A8873F 50%, #DDBD74 72.12%, #BF9A54 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .fv-price--warranty .fv-price__head {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .fv-price--warranty .fv-price__note {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+}
